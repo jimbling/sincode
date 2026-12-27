@@ -1,0 +1,17 @@
+{
+  "name": "opencode-provider-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard lokal untuk mengelola provider & model opencode.json (tambah, edit, aktif/nonaktif, tes koneksi).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "autostart:install": "node autostart.js install",
+    "autostart:uninstall": "node autostart.js uninstall",
+    "autostart:status": "node autostart.js status"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

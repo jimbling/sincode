@@ -1,0 +1,13 @@
+# Data lokal / berisi rahasia — jangan di-commit
+backups/
+logs/
+autostart/
+node_modules/
+
+# File sementara / OS
+*.log
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+.DS_Store
