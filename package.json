@@ -1,5 +1,5 @@
 {
-  "name": "opencode-provider-manager",
+  "name": "sincode",
   "version": "1.0.0",
   "private": true,
   "description": "Dashboard lokal untuk mengelola provider & model opencode.json (tambah, edit, aktif/nonaktif, tes koneksi).",

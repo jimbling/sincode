@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * OpenCode Provider Manager - server lokal (127.0.0.1) tanpa dependensi eksternal.
+ * Sincode - Json Opencode Manager - server lokal (127.0.0.1) tanpa dependensi eksternal.
  *
  * Pemakaian:
  *   node server.js [--port 3847] [--config <path>] [--backup-dir <path>] [--no-open]
@@ -39,7 +39,7 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 
 if (args.help) {
-  console.log(`OpenCode Provider Manager
+  console.log(`Sincode - Json Opencode Manager
 
 Pemakaian:
   node server.js [opsi]
@@ -286,7 +286,7 @@ server.on('error', async (err) => {
     const url = await existingAppUrl(PORT);
     if (url) {
       console.log('');
-      console.log(`  OpenCode Provider Manager sudah berjalan di ${url}`);
+      console.log(`  Sincode - Json Opencode Manager sudah berjalan di ${url}`);
       console.log('  Tidak menjalankan instance baru.');
       if (OPEN_BROWSER) {
         console.log('  Membuka dashboard di browser...');
@@ -312,7 +312,7 @@ async function existingAppUrl(port) {
     const res = await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(1500), redirect: 'manual' });
     if (!res.ok) return null;
     const text = await res.text();
-    return text.includes('<title>OpenCode Provider Manager</title>') ? `http://127.0.0.1:${port}` : null;
+    return text.includes('<title>Sincode - Json Opencode Manager</title>') ? `http://127.0.0.1:${port}` : null;
   } catch {
     return null;
   }
@@ -338,7 +338,7 @@ function openBrowser(url) {
 server.listen(PORT, '127.0.0.1', () => {
   const url = `http://127.0.0.1:${PORT}`;
   console.log('');
-  console.log('  OpenCode Provider Manager');
+  console.log('  Sincode - Json Opencode Manager');
   console.log('  -------------------------');
   console.log(`  URL        : ${url}`);
   console.log(`  Config     : ${CONFIG_PATH}`);

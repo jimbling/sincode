@@ -20,7 +20,7 @@ Dashboard lokal (web) untuk mengelola provider dan model di `~/.config/opencode/
 
 Pasang sekali dengan mengklik dua kali **`autostart-install.cmd`** (di folder ini). Yang terjadi:
 
-- Terdaftar task Windows **"OpenCode Provider Manager"** yang berjalan saat user Windows logon, tanpa jendela terminal dan tanpa membuka browser.
+- Terdaftar task Windows **"Sincode - Json Opencode Manager"** yang berjalan saat user Windows logon, tanpa jendela terminal dan tanpa membuka browser.
 - Task menjalankan `node server.js --no-open` lewat launcher tersembunyi `autostart\launch-hidden.vbs`; log startup/error ditulis ke `logs\server.log`.
 - Shortcut **"OpenCode Manager"** dibuat di Desktop → klik untuk membuka `http://127.0.0.1:3847` di browser.
 - Server langsung dijalankan di latar belakang saat pemasangan (instance lama dari `start.cmd` dihentikan otomatis dan digantikan).
@@ -39,7 +39,7 @@ Setelah terpasang:
 Catatan:
 
 - Autostart aktif saat Anda **logon ke Windows** (bukan sebelum login), karena server berjalan di sesi user Anda.
-- Kalau folder `opencode-manager` dipindah, jalankan `autostart-install.cmd` lagi dari lokasi baru.
+- Kalau folder `sincode` dipindah, jalankan `autostart-install.cmd` lagi dari lokasi baru.
 - Tanpa admin: task didaftarkan untuk user saat ini dengan hak akses terbatas (tidak perlu "Run as administrator").
 - CLI: `node autostart.js install|uninstall|status` (`status --json` untuk output JSON).
 
@@ -151,7 +151,7 @@ Tool ini menulis format **OpenCode V2 native**:
 ## Struktur folder
 
 ```text
-opencode-manager/
+sincode/
 ├─ server.js                 # server HTTP lokal + API + penyajian UI
 ├─ lib/config-store.js       # baca/tulis/migrasi config, policy, backup, fetch /models
 ├─ public/
@@ -174,7 +174,7 @@ opencode-manager/
 ## Menjalankan test
 
 ```bat
-cd C:\Users\ASUS\opencode-manager
+cd C:\Users\ASUS\sincode
 node --test test/
 ```
 
@@ -182,9 +182,9 @@ node --test test/
 
 | Masalah | Solusi |
 | --- | --- |
-| `Port 3847 sudah dipakai` | Kalau yang memakai adalah OpenCode Provider Manager, tool tidak menjalankan instance baru: `start.cmd` hanya membuka browser, sedangkan `--no-open` keluar dengan tenang. Kalau port dipakai aplikasi lain, hentikan aplikasi itu atau jalankan `node server.js --port 3848`. |
-| Autostart tidak jalan setelah logon | Jalankan `autostart-status.cmd`; cek `logs\server.log`. Pastikan Node.js ada di path yang sama (`C:\Program Files\nodejs\node.exe`) — kalau Node dipindah/update, jalankan ulang `autostart-install.cmd`. Bisa juga cek Task Scheduler → task **"OpenCode Provider Manager"** → *Run*. |
-| Ingin menghentikan server latar belakang | Klik dua kali `autostart-uninstall.cmd` (sekaligus melepas autostart), atau lewat Task Scheduler → *End* pada task **"OpenCode Provider Manager"**. |
+| `Port 3847 sudah dipakai` | Kalau yang memakai adalah Sincode - Json Opencode Manager, tool tidak menjalankan instance baru: `start.cmd` hanya membuka browser, sedangkan `--no-open` keluar dengan tenang. Kalau port dipakai aplikasi lain, hentikan aplikasi itu atau jalankan `node server.js --port 3848`. |
+| Autostart tidak jalan setelah logon | Jalankan `autostart-status.cmd`; cek `logs\server.log`. Pastikan Node.js ada di path yang sama (`C:\Program Files\nodejs\node.exe`) — kalau Node dipindah/update, jalankan ulang `autostart-install.cmd`. Bisa juga cek Task Scheduler → task **"Sincode - Json Opencode Manager"** → *Run*. |
+| Ingin menghentikan server latar belakang | Klik dua kali `autostart-uninstall.cmd` (sekaligus melepas autostart), atau lewat Task Scheduler → *End* pada task **"Sincode - Json Opencode Manager"**. |
 | Dashboard terbuka tapi muncul "Token sesi tidak valid" | Server baru saja restart (mis. habis logon/install ulang) sehingga token sesi berganti. Muat ulang halaman (F5). |
 | `File config bukan JSON yang valid` | Perbaiki dulu `opencode.json` (mungkin ada koma/komentar yang tidak valid). Tool tidak akan menimpa file yang rusak. |
 | Tombol **Ambil dari server** gagal / timeout | Pastikan Base URL benar dan berakhiran `/v1` (atau endpoint `/models` yang sesuai), API key valid, dan server provider bisa diakses. |

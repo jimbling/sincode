@@ -542,7 +542,7 @@
     if (!testResultData) return '';
     const ok = testResultData.ok === true;
     return [
-      'OpenCode Provider Manager - Hasil Tes Koneksi',
+      'Sincode - Json Opencode Manager - Hasil Tes Koneksi',
       `Provider : ${testDialogSub.textContent}`,
       `Model    : ${testResultData.model || '-'}`,
       `Status   : ${ok ? 'BERHASIL' : 'GAGAL'}${testResultData.status != null ? ` (HTTP ${testResultData.status})` : ''}`,
@@ -554,7 +554,7 @@
 
   closeTestDialog.addEventListener('click', () => testDialog.close());
   closeTestBtn.addEventListener('click', () => testDialog.close());
-  enableBackdropClose(testDialog);
+  lockDialogClose(testDialog);
 
   retestBtn.addEventListener('click', async () => {
     if (!testProviderId) return;
@@ -860,7 +860,7 @@
     editingId = null;
     submitting = false;
   });
-  enableBackdropClose(providerDialog);
+  lockDialogClose(providerDialog);
 
   providerForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -1019,7 +1019,7 @@
 
   closeFetchDialog.addEventListener('click', () => fetchDialog.close());
   cancelFetchBtn.addEventListener('click', () => fetchDialog.close());
-  enableBackdropClose(fetchDialog);
+  lockDialogClose(fetchDialog);
 
   confirmFetchBtn.addEventListener('click', () => {
     const chosen = fetchCandidates.filter((c) => c.checked && !c.existing);
@@ -1064,7 +1064,7 @@
   confirmDialog.addEventListener('close', () => {
     pendingDeleteId = null;
   });
-  enableBackdropClose(confirmDialog);
+  lockDialogClose(confirmDialog);
 
   confirmDeleteBtn.addEventListener('click', async () => {
     if (!pendingDeleteId) return;
@@ -1116,9 +1116,9 @@
   /* Toolbar, dialog umum, init                                       */
   /* ---------------------------------------------------------------- */
 
-  function enableBackdropClose(dialog) {
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
+  function lockDialogClose(dialog) {
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
     });
   }
 

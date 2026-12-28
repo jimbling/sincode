@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Autostart Windows untuk OpenCode Provider Manager.
+ * Autostart Windows untuk Sincode - Json Opencode Manager.
  *
  * Pemakaian:
  *   node autostart.js install [--port 3847] [--no-desktop-shortcut]
@@ -10,7 +10,7 @@
  *   node autostart.js status [--json]
  *
  * Cara kerja:
- *  - Mendaftarkan Task Scheduler task "OpenCode Provider Manager" yang berjalan
+ *  - Mendaftarkan Task Scheduler task "Sincode - Json Opencode Manager" yang berjalan
  *    saat user logon, tanpa jendela dan tanpa membuka browser.
  *  - Task menjalankan autostart\launch-hidden.vbs -> cmd tersembunyi ->
  *    node server.js --no-open (output ke logs\server.log).
@@ -24,8 +24,8 @@ const { spawnSync } = require('node:child_process');
 
 const ROOT = __dirname;
 const DEFAULT_PORT = 3847;
-const TASK_NAME = 'OpenCode Provider Manager';
-const APP_MARKER = 'OpenCode Provider Manager';
+const TASK_NAME = 'Sincode - Json Opencode Manager';
+const APP_MARKER = 'Sincode - Json Opencode Manager';
 const SERVER_JS = path.join(ROOT, 'server.js');
 const AUTOSTART_DIR = path.join(ROOT, 'autostart');
 const LAUNCHER_PATH = path.join(AUTOSTART_DIR, 'launch-hidden.vbs');
@@ -65,7 +65,7 @@ function ensureWindows() {
   return true;
 }
 
-/** Cek apakah OpenCode Provider Manager sedang melayani di port tsb. */
+/** Cek apakah Sincode - Json Opencode Manager sedang melayani di port tsb. */
 async function probeServer(port) {
   try {
     const res = await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(1500) });
@@ -309,7 +309,7 @@ $o | ConvertTo-Json -Compress
 
 function registerScheduledTask(port) {
   const user = os.userInfo().username;
-  const description = `Dashboard lokal OpenCode Provider Manager (http://127.0.0.1:${port}/)`;
+  const description = `Dashboard lokal Sincode - Json Opencode Manager (http://127.0.0.1:${port}/)`;
   const script = `
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -441,7 +441,7 @@ async function install(opts) {
   }
 
   console.log('');
-  console.log('  OpenCode Provider Manager - pasang autostart Windows');
+  console.log('  Sincode - Json Opencode Manager - pasang autostart Windows');
   console.log('  ---------------------------------------------------');
 
   // Tolak lebih awal kalau port dipakai aplikasi lain.
@@ -487,7 +487,7 @@ async function install(opts) {
     const stop = await stopRunningInstance(port);
     if (!stop.stopped) {
       fail(
-        `Instance OpenCode Provider Manager di port ${port} tidak bisa dihentikan otomatis. ` +
+        `Instance Sincode - Json Opencode Manager di port ${port} tidak bisa dihentikan otomatis. ` +
           'Tutup dulu jendela start.cmd (Ctrl+C), lalu jalankan ulang.'
       );
       return 1;
@@ -535,7 +535,7 @@ async function install(opts) {
 
 async function uninstall() {
   console.log('');
-  console.log('  OpenCode Provider Manager - lepas autostart Windows');
+  console.log('  Sincode - Json Opencode Manager - lepas autostart Windows');
   console.log('  --------------------------------------------------');
 
   // 1. Hentikan instance latar belakang (hanya jika dijalankan oleh task ini)
@@ -618,7 +618,7 @@ async function status(opts) {
   }
 
   console.log('');
-  console.log('  Status Autostart - OpenCode Provider Manager');
+  console.log('  Status Autostart - Sincode - Json Opencode Manager');
   console.log('  --------------------------------------------');
   if (task.registered) {
     console.log(`  Task autostart : terdaftar ("${TASK_NAME}")`);
@@ -644,7 +644,7 @@ async function status(opts) {
 }
 
 function printHelp() {
-  console.log(`OpenCode Provider Manager - autostart Windows
+  console.log(`Sincode - Json Opencode Manager - autostart Windows
 
 Pemakaian:
   node autostart.js install [--port 3847] [--no-desktop-shortcut]
